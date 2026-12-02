@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Labrador Resort</title>
+<meta name="description" content="Casa Labrador — a tropical beachfront resort. Book your stay online.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="demoBanner" class="demo-banner" hidden>
+  Demo mode: data is saved only in this browser. Add your Supabase keys in <code>config.js</code> to sync across devices.
+</div>
+
+<header class="nav">
+  <a href="#home" class="logo">Casa <span>Labrador</span></a>
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  <nav id="menu">
+    <a href="#rooms">Rooms</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#book">Book</a>
+    <a href="#contact">Contact</a>
+    <a href="#" id="navDash" hidden>My Bookings</a>
+    <a href="#admin" id="navAdmin" hidden>Admin</a>
+    <button class="btn small" id="navAuth">Log in</button>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Beachfront Resort &amp; Spa</p>
+    <h1>Where the tide <br>slows time down</h1>
+    <p>Sun, sea and a warm welcome. Casa Labrador is your home by the water.</p>
+    <a href="#book" class="btn">Book your stay</a>
+  </div>
+</section>
+
+<section id="rooms" class="section">
+  <h2>Rooms &amp; Villas</h2>
+  <p class="sub">Every room has a view worth waking up for.</p>
+  <div class="cards" id="roomCards"></div>
+</section>
+
+<section id="amenities" class="section alt">
+  <h2>Amenities</h2>
+  <div class="grid4">
+    <div class="amen"><b>Infinity Pool</b><span>Open 6am to 10pm</span></div>
+    <div class="amen"><b>Private Beach</b><span>Loungers and cabanas</span></div>
+    <div class="amen"><b>Spa &amp; Wellness</b><span>Massage, sauna, yoga</span></div>
+    <div class="amen"><b>Restaurant &amp; Bar</b><span>Fresh seafood daily</span></div>
+    <div class="amen"><b>Water Sports</b><span>Kayak, snorkel, paddle</span></div>
+    <div class="amen"><b>Free Wi-Fi</b><span>Across the whole resort</span></div>
+    <div class="amen"><b>Kids Club</b><span>Games and activities</span></div>
+    <div class="amen"><b>Airport Shuttle</b><span>On request</span></div>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <h2>Gallery</h2>
+  <p class="sub">Drop your own photos in the <code>images/</code> folder (g1.jpg to g6.jpg).</p>
+  <div class="gallery">
+    <div class="g g1"></div><div class="g g2"></div><div class="g g3"></div>
+    <div class="g g4"></div><div class="g g5"></div><div class="g g6"></div>
+  </div>
+</section>
+
+<section id="book" class="section alt">
+  <h2>Book a Stay</h2>
+  <p class="sub" id="bookHint">Log in to reserve. Your bookings are saved to your account.</p>
+  <form id="bookForm" class="form">
+    <label>Room
+      <select id="bRoom" required></select>
+    </label>
+    <div class="row">
+      <label>Check-in <input type="date" id="bIn" required></label>
+      <label>Check-out <input type="date" id="bOut" required></label>
+    </div>
+    <label>Guests <input type="number" id="bGuests" min="1" max="8" value="2" required></label>
+    <label>Special requests <textarea id="bNotes" rows="3" placeholder="Anniversary, late arrival, allergies..."></textarea></label>
+    <p class="total" id="bTotal"></p>
+    <button class="btn" type="submit">Reserve</button>
+  </form>
+</section>
+
+<section id="dash" class="section" hidden>
+  <h2>My Bookings</h2>
+  <div id="myBookings" class="list"></div>
+</section>
+
+<section id="admin" class="section alt" hidden>
+  <h2>Admin: All Bookings</h2>
+  <div id="allBookings" class="list"></div>
+</section>
+
+<section id="contact" class="section">
+  <h2>Contact</h2>
+  <p>Casa Labrador Resort &middot; reservations@casalabrador.example &middot; +00 000 000 0000</p>
+</section>
+
+<footer>&copy; <span id="yr"></span> Casa Labrador Resort</footer>
+
+<!-- Auth modal -->
+<div class="modal" id="authModal" hidden>
+  <div class="modal-box">
+    <button class="x" id="authClose" aria-label="Close">&times;</button>
+    <h3 id="authTitle">Log in</h3>
+    <form id="authForm" class="form">
+      <label>Email <input type="email" id="aEmail" required autocomplete="email"></label>
+      <label>Password <input type="password" id="aPass" required minlength="6" autocomplete="current-password"></label>
+      <p class="err" id="authErr"></p>
+      <button class="btn" type="submit" id="authSubmit">Log in</button>
+    </form>
+    <p class="switch"><span id="authSwitchText">No account?</span> <a href="#" id="authSwitch">Sign up</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
